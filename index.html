@@ -27,9 +27,14 @@
             <button class="operator" onclick="appendOperator('*')">*</button>
             <button class="operator" onclick="appendOperator('/')">/</button>
             <button onclick="clearDisplay()">C</button>
-
-            <button onclick="calculate()" class="span-four">=</button>
+            <button onclick="toggleHistory()" class="span-two">History</button>
+            <button onclick="calculate()" class="span-two">=</button>
         </div>
+    </div>
+    <div class="history">
+        <h3>History</h3>
+        <ul id="history-list"></ul>
+        <button onclick="clearHistory()">Clear History</button>
     </div>
     <script src="script.js"></script>
 </body>

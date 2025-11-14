@@ -1,5 +1,6 @@
 body {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     height: 100vh;
@@ -71,4 +72,34 @@ button:hover {
 
 .span-four {
     grid-column: span 4;
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+.history {
+    margin-top: 20px;
+    padding: 20px;
+    border: 2px solid #00008b;
+    border-radius: 10px;
+    background-color: #f0f8ff;
+    width: 300px;
+}
+
+.history h3 {
+    margin-top: 0;
+}
+
+#history-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+#history-list li {
+    padding: 5px;
+    border-bottom: 1px solid #ddd;
 }
