@@ -56,6 +56,7 @@ let operator = '';
 let firstOperand = '';
 let expression = '';
 let calculationDone = false;
+let history = [];
 
 const updateDisplay = () => {
     document.getElementById('expression').value = expression;
@@ -132,7 +133,9 @@ const calculate = () => {
     }
 
     const romanResult = (typeof result === 'number') ? arabicToRoman(result) : result;
-    expression += ` = ${romanResult}`;
+    const finalExpression = `${expression} = ${romanResult}`;
+    history.push(finalExpression);
+    expression = finalExpression;
     currentInput = romanResult;
     updateDisplay();
 
@@ -140,4 +143,21 @@ const calculate = () => {
     currentInput = '';
     operator = '';
     calculationDone = true;
+};
+
+const toggleHistory = () => {
+    const historyPanel = document.getElementById('history');
+    const historyList = document.getElementById('history-list');
+
+    if (historyPanel.style.display === 'none' || historyPanel.style.display === '') {
+        historyPanel.style.display = 'block';
+        historyList.innerHTML = '';
+        history.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            historyList.appendChild(li);
+        });
+    } else {
+        historyPanel.style.display = 'none';
+    }
 };
