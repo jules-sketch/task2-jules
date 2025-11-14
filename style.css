@@ -69,6 +69,31 @@ button:hover {
     background-color: #4a77d4;
 }
 
-.span-four {
-    grid-column: span 4;
+.span-three {
+    grid-column: span 3;
+}
+
+.history {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f0f8ff;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.history h3 {
+    margin-top: 0;
+}
+
+.history ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.history li {
+    padding: 5px 0;
+    border-bottom: 1px solid #ddd;
 }
