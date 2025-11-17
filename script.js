@@ -56,6 +56,7 @@ let operator = '';
 let firstOperand = '';
 let expression = '';
 let calculationDone = false;
+let calculationHistory = [];
 
 const updateDisplay = () => {
     document.getElementById('expression').value = expression;
@@ -140,4 +141,25 @@ const calculate = () => {
     currentInput = '';
     operator = '';
     calculationDone = true;
+    calculationHistory.push(expression);
+};
+
+const toggleHistory = () => {
+    const historyPanel = document.getElementById('historyPanel');
+    if (historyPanel.style.display === 'none' || historyPanel.style.display === '') {
+        historyPanel.style.display = 'block';
+        displayHistory();
+    } else {
+        historyPanel.style.display = 'none';
+    }
+};
+
+const displayHistory = () => {
+    const historyList = document.getElementById('historyList');
+    historyList.innerHTML = '';
+    calculationHistory.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        historyList.appendChild(li);
+    });
 };
