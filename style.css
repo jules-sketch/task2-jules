@@ -77,30 +77,28 @@ button:hover {
 .history-panel {
     display: none;
     margin-top: 20px;
-    width: 300px;
-    max-height: 200px;
-    overflow-y: auto;
-    background-color: #f0f8ff;
+    padding: 15px;
     border: 2px solid #00008b;
     border-radius: 10px;
-    padding: 10px;
+    background-color: #f0f8ff;
+    width: 300px; /* Or match calculator width */
 }
 
 .history-panel h3 {
-    margin: 0;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #00008b;
+    margin: 0 0 10px 0;
     color: #000080;
 }
 
-#historyList {
+.history-panel ul {
     list-style-type: none;
     padding: 0;
     margin: 0;
+    max-height: 150px;
+    overflow-y: auto;
 }
 
-#historyList li {
-    padding: 8px 0;
+.history-panel li {
+    padding: 5px;
     border-bottom: 1px solid #ddd;
     color: #000080;
 }
