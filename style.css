@@ -1,5 +1,6 @@
 body {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     height: 100vh;
@@ -69,6 +70,44 @@ button:hover {
     background-color: #4a77d4;
 }
 
-.span-four {
-    grid-column: span 4;
+.span-three {
+    grid-column: span 3;
+}
+
+#history-btn {
+    background-color: #6a5acd;
+}
+
+#history-btn:hover {
+    background-color: #483d8b;
+}
+
+.history-panel {
+    display: none;
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #f0f8ff;
+    border: 2px solid #00008b;
+    border-radius: 10px;
+    padding: 10px;
+    margin-left: 20px;
+}
+
+.history-panel h3 {
+    margin-top: 0;
+    color: #000080;
+    text-align: center;
+}
+
+.history-panel ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.history-panel li {
+    padding: 5px;
+    border-bottom: 1px solid #ccc;
+    color: #000080;
 }

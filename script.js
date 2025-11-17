@@ -140,4 +140,29 @@ const calculate = () => {
     currentInput = '';
     operator = '';
     calculationDone = true;
+
+    saveToHistory(expression);
+};
+
+let history = [];
+
+const saveToHistory = (calculation) => {
+    history.push(calculation);
+    updateHistoryPanel();
+};
+
+const updateHistoryPanel = () => {
+    const historyList = document.getElementById('history-list');
+    historyList.innerHTML = '';
+    history.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        historyList.appendChild(li);
+    });
+};
+
+const toggleHistory = () => {
+    const historyPanel = document.getElementById('history-panel');
+    const isVisible = historyPanel.style.display === 'block';
+    historyPanel.style.display = isVisible ? 'none' : 'block';
 };
