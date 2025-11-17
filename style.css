@@ -1,10 +1,54 @@
 body {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     background-color: #e0e8f0;
     margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.history-panel {
+    width: 100%;
+    max-width: 340px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #00008b;
+    border-radius: 10px;
+    background-color: #add8e6;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.history-panel h3 {
+    text-align: center;
+    color: #000080;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+#history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    background-color: #f0f8ff;
+    border: 1px solid #0000cd;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+#history-list li {
+    padding: 8px 10px;
+    border-bottom: 1px solid #ccc;
+    color: #000080;
+    font-size: 1.1em;
+}
+
+#history-list li:last-child {
+    border-bottom: none;
 }
 
 .calculator {
