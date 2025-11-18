@@ -56,6 +56,7 @@ let operator = '';
 let firstOperand = '';
 let expression = '';
 let calculationDone = false;
+let history = [];
 
 const updateDisplay = () => {
     document.getElementById('expression').value = expression;
@@ -136,8 +137,27 @@ const calculate = () => {
     currentInput = romanResult;
     updateDisplay();
 
+    history.push(expression);
     firstOperand = currentInput;
     currentInput = '';
     operator = '';
     calculationDone = true;
+};
+
+const toggleHistory = () => {
+    const historyPanel = document.getElementById('historyPanel');
+    historyPanel.classList.toggle('visible');
+    if (historyPanel.classList.contains('visible')) {
+        renderHistory();
+    }
+};
+
+const renderHistory = () => {
+    const historyList = document.getElementById('historyList');
+    historyList.innerHTML = '';
+    history.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        historyList.appendChild(li);
+    });
 };
