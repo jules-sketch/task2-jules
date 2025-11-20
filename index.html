@@ -28,8 +28,13 @@
             <button class="operator" onclick="appendOperator('/')">/</button>
             <button onclick="clearDisplay()">C</button>
 
-            <button onclick="calculate()" class="span-four">=</button>
+            <button onclick="calculate()" class="span-three">=</button>
+            <button onclick="toggleHistory()">H</button>
         </div>
+    </div>
+    <div class="history-panel" id="historyPanel">
+        <h3>Calculation History</h3>
+        <ul id="historyList"></ul>
     </div>
     <script src="script.js"></script>
 </body>

@@ -1,5 +1,6 @@
 body {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     height: 100vh;
@@ -69,6 +70,35 @@ button:hover {
     background-color: #4a77d4;
 }
 
-.span-four {
-    grid-column: span 4;
+.span-three {
+    grid-column: span 3;
+}
+
+.history-panel {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #00008b;
+    border-radius: 10px;
+    background-color: #f0f8ff;
+    width: 300px; /* Or match calculator width */
+}
+
+.history-panel h3 {
+    margin: 0 0 10px 0;
+    color: #000080;
+}
+
+.history-panel ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.history-panel li {
+    padding: 5px;
+    border-bottom: 1px solid #ddd;
+    color: #000080;
 }

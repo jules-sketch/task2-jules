@@ -133,6 +133,10 @@ const calculate = () => {
 
     const romanResult = (typeof result === 'number') ? arabicToRoman(result) : result;
     expression += ` = ${romanResult}`;
+
+    // Add to history
+    saveCalculation(expression);
+
     currentInput = romanResult;
     updateDisplay();
 
@@ -140,4 +144,34 @@ const calculate = () => {
     currentInput = '';
     operator = '';
     calculationDone = true;
+};
+
+const saveCalculation = (calculation) => {
+    let history = JSON.parse(localStorage.getItem('romanCalculatorHistory')) || [];
+    history.push(calculation);
+    localStorage.setItem('romanCalculatorHistory', JSON.stringify(history));
+};
+
+const toggleHistory = () => {
+    const historyPanel = document.getElementById('historyPanel');
+    const historyList = document.getElementById('historyList');
+
+    if (historyPanel.style.display === 'none' || historyPanel.style.display === '') {
+        historyPanel.style.display = 'block';
+        historyList.innerHTML = ''; // Clear before populating
+        let history = JSON.parse(localStorage.getItem('romanCalculatorHistory')) || [];
+        if (history.length === 0) {
+            const li = document.createElement('li');
+            li.textContent = 'No history to show.';
+            historyList.appendChild(li);
+        } else {
+            history.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                historyList.appendChild(li);
+            });
+        }
+    } else {
+        historyPanel.style.display = 'none';
+    }
 };
